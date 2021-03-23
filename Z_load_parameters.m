@@ -149,7 +149,7 @@ finito_found=find(strcmp(Para{1,1},'finito'),1);
 finito=str2double(Para{1, 2}{finito_found});
 
 %finds out how many lines there are in the output file 
-Atrash=load(strcat(path_output,'/wu',name,'_7_out.txt'));
+Atrash=load(strcat(path_output,'/',name,'_7_out.txt'));
 [L, trash]=size(Atrash);
 %sets finito to this value if finito was 0 i.e. if analysis shall be
 %conducted until the end of the data

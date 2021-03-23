@@ -13,7 +13,7 @@ body=strcat(header(1:end-3),' %u');
 %open, read and store scenario file
 filepath=strcat(pathscen,'/scenarios.csv');
 fileID = fopen(filepath);
-C(1,:) = textscan(fileID, header, 1, 'Delimiter', ',');
+C(1,:) = strrep(textscan(fileID, header, 1, 'Delimiter', ','),'"','');
 C(2,:) = textscan(fileID, body, 'HeaderLines',1, 'Delimiter', ',');
 fclose(fileID);
 
@@ -24,13 +24,13 @@ s=numel(C{2,1});
 
 %loop over the number of scenario parameters 
 for i=1:1:numel(P(:,1));
-    P_i_columninC_found=find(strcmp([C{1,:}], P{i,1})); %gives index of the column of C corresponding to parameter P{i,1}
+    P_i_columninC_found=find(strcmp(strrep([C{1,:}],'"',''), P{i,1})); %gives index of the column of C corresponding to parameter P{i,1}
     
     P_i_dim=numel(P{i,3});%number of different values for P_unique_i
     P{i,5}=zeros(P_i_dim, s); %matrix to store index vectors for the values of P_unique_i as rows
     
     for j=1:1:P_i_dim;
-    P{i,5}(j,:)=strcmp(C{2,P_i_columninC_found},P{i,3}(j)); %logical index vector
+    P{i,5}(j,:)=strcmp(strrep(C{2,P_i_columninC_found},'"',''),P{i,3}(j)); %logical index vector
     %vector of length s having an entry "1" at all places with an index
     %corresponding to an index (in C) of a scenario with value P{i,3}(j)
     %for parameter P{i,1}
@@ -43,13 +43,13 @@ end
 
 %loop over the number of intervention parameters 
 for i=1:1:numel(I(:,1));
-    I_i_columninC_found=find(strcmp([C{1,:}], I{i,1})); %gives index of the column of C corresponding to parameter I{i,1}
+    I_i_columninC_found=find(strcmp(strrep([C{1,:}],'"',''), I{i,1})); %gives index of the column of C corresponding to parameter I{i,1}
     
     I_i_dim=numel(I{i,3});%number of different values for I_unique_i
     I{i,5}=zeros(I_i_dim, s); %matrix to store index vectors for the values of I_unique_i as rows
     
     for j=1:1:I_i_dim;
-    I{i,5}(j,:)=strcmp(C{2,I_i_columninC_found},I{i,3}(j)); %logical index vector
+    I{i,5}(j,:)=strcmp(strrep(C{2,I_i_columninC_found},'"',''),I{i,3}(j)); %logical index vector
     %vector of length s having an entry "1" at all places with an index
     %corresponding to an index (in C) of a scenario with value I{i,3}(j)
     %for parameter I{i,1}

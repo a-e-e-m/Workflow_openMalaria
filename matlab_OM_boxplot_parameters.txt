@@ -1,7 +1,7 @@
 %for A_load_scenarios
 
 %Please insert 'path' to the scenarios.csv file
-pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/adrian_article2_test_8/
+pathscen=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/adrian_article2_test_9/
 
 %Please insert the number of seeds over which the simulations were run
 %in the form nseeds=numberofseeds
@@ -71,7 +71,7 @@ base=TOOLmixITN=TOOLmixITN=random=random
 %for B_load_output
 
 %Please insert 'path' to the output files
-path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/adrian_article2_test_8/output
+path_output=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/adrian_article2_test_9/output
 
 %Please insert 'name' of the experiment
 name=simname

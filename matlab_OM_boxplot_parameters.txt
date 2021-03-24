@@ -1,7 +1,7 @@
 %for A_load_scenarios
 
 %Please insert 'path' to the scenarios.csv file
-pathscen=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/adrian_article2_test_9/
+pathscen=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/adrian_article2_test_12/
 
 %Please insert the number of seeds over which the simulations were run
 %in the form nseeds=numberofseeds
@@ -26,7 +26,7 @@ P=scaledEIR=EIR before LLIN=200=200
 
 P=ITN_cover=ITN coverage=0.6=60
 P=ITN_cover=ITN coverage=0.8=80
-%P=shares_species=dom. species=fune=fune
+
 
 %Please insert the intervention parameters with its values and labels 
 %in the form I=parameter=parameterlabel=value=valuelabel
@@ -36,16 +36,16 @@ P=ITN_cover=ITN coverage=0.8=80
 %they cannot have more than one value. 
 %The order of the values given here will be preserved.
 
-I=TOOL=TOOL=C=control
 I=TOOL=TOOL=R=ITER
 I=TOOL=TOOL=T=Suna
 I=TOOL=TOOL=P=push-pull
 
+I=TOOL_cover=coverage=0=0
 I=TOOL_cover=coverage=0.4=40
 I=TOOL_cover=coverage=0.6=60
 I=TOOL_cover=coverage=0.8=80
 
-I=disarmVSkill_prop=disarmVSkill=0.5=1:1
+I=disarmVSkill_prop=disarmVSkill=1=onlydisarm
 I=TOOLmixITN=TOOLmixITN=random=random
 
 
@@ -71,7 +71,7 @@ base=TOOLmixITN=TOOLmixITN=random=random
 %for B_load_output
 
 %Please insert 'path' to the output files
-path_output=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/adrian_article2_test_9/output
+path_output=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/adrian_article2_test_12/output
 
 %Please insert 'name' of the experiment
 name=simname
@@ -82,7 +82,7 @@ name=simname
 %in the form age=number
 %insert Age=0 if you want to sum over all age groups considered by the 
 %given measure (id)
-age=0
+age=1001
 
 %Please insert at what survey time step you want to start the analysis 
 start=1260
@@ -100,13 +100,13 @@ id=14=nUncomp
 
 %Please indicate whether you want to measure per person 
 %type 0 for no and 1 for yes and in this case give the population size
-person=1
+person=0
 population=10000
 
 %Please indicate whether you want to measure per year i.e to average over 
 %the time between start and finito
 %type year=0 for no and year=1 for yes
-year=1
+year=0
 
 %If you want to set the label of the y-Axis manually, enter the label here 
 %in the form "yaxis=your_label", else enter yaxis=0.
@@ -173,4 +173,4 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/adrian_article2_test_8/plots
+filename=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/adrian_article2_test_12/test1

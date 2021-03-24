@@ -8,12 +8,12 @@ header='%s';
 for i=1:scen_columns-1;
 header=strcat(header,' %s');
 end
-body=strcat(header(1:end-3),' %u');
+body=strcat(header(1:end-3),' %s');
 
 %open, read and store scenario file
 filepath=strcat(pathscen,'/scenarios.csv');
 fileID = fopen(filepath);
-C(1,:) = strrep(textscan(fileID, header, 1, 'Delimiter', ','),'"','');
+C(1,:) = textscan(fileID, header, 1, 'Delimiter', ',');
 C(2,:) = textscan(fileID, body, 'HeaderLines',1, 'Delimiter', ',');
 fclose(fileID);
 

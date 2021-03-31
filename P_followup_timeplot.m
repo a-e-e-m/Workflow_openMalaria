@@ -11,7 +11,7 @@ close
 
 %clear some variables
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-clearvars -except E_stored path_output name id id_name person population ylabbel;
+clearvars -except C E_stored path_output name id id_name person population ylabbel;
 
 %loading things
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -31,7 +31,7 @@ finito_found=find(strcmp(Para_followup_plot{1,1},'finito'),1);
 finito=str2double(Para_followup_plot{1, 2}{finito_found});
 
 %finds out how many lines there are in the output file 
-Atrash=load(strcat(path_output,'/wu',name,'_0_out.txt'));
+Atrash=load(strcat(path_output,'/',name,'_1_out.txt'));
 [L, trash]=size(Atrash);
 %sets finito to this value if finito was 0 i.e. if analysis shall be
 %conducted until the end of the data
@@ -113,8 +113,8 @@ for u=1:1:U_dim;
     
     %loop over the scenarios belonging to the uth experiment in order to load the data 
     for i=1:1:Eind_dim
-        datanr=Eind(i)-1;
-        output_path=strrep(strcat(path_output,'/wu',name,'_',num2str(datanr),'_out.txt'), '\', '/');
+        datanr=Eind(i);
+        output_path=strrep(strcat(path_output,'/',C{2,1}{Eind(i)},'_out.txt'), '\', '/');
         fileID = fopen(output_path);
         AA=cell2mat(textscan(fileID, '%f %f %f %f', 'HeaderLines', startline-1, 'Delimiter', ','));
         fclose(fileID);
@@ -182,7 +182,7 @@ for u=1:1:U_dim;
     end
     end
     
-    X=1905+A_measure_agesum_median(:,1)/12;
+    X=1915+A_measure_agesum_median(:,1)/12;
     Y=scaling*A_measure_agesum_median(:,2);
     
     %checks what plot to use

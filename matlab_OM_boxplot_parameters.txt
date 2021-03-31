@@ -1,7 +1,7 @@
 %for A_load_scenarios
 
 %Please insert 'path' to the scenarios.csv file
-pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1
+pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1
 
 %Please insert the number of seeds over which the simulations were run
 %in the form nseeds=numberofseeds
@@ -52,7 +52,7 @@ I=TOOL_cover= =0.8=80%
 I=TOOLmixITN=mix=random=random
 %I=TOOLmixITN=mix=max=max
 
-I=disarmVSkill_prop=disarmVSkill=1=only disarming
+I=disarmVSkill_prop=disarmVSkill=0=only killing
 
 
 %Please insert "compare=1" if you want to look - within every situation - 
@@ -77,10 +77,10 @@ base=TOOLmixITN=TOOLmixITN=random=random
 %for B_load_output
 
 %Please insert 'path' to the output files
-path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1/output
+path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1/output
 
 %Please insert 'name' of the experiment
-name=Kenya1
+name=Tanzania1
 
 %for C_extract_Aid_agesum
 
@@ -179,6 +179,6 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1/plots/Ahero_EIRfull_ITNfull_CMest_TOLLfull_covfull_disarming_random3
+filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1/plots/Kilombero_EIRfull_ITNfull_CMest_TOLLfull_covfull_killing_random
 
 

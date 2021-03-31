@@ -21,21 +21,18 @@ SurveyTimestepCorrection=12=0.8571
 %n is the number of the row of the experiment in the subplot,
 %p is the number of the column of the experiment in the subplot,
 %and colnr is the number of the box of the experiment in the boxplot.
-timeplot=1,2,1  
-timeplot=1,2,2
-timeplot=1,2,3
-timeplot=1,2,4
-timeplot=1,2,5
-timeplot=1,2,6  
-timeplot=1,2,7
-timeplot=1,2,8
-timeplot=1,2,9
-timeplot=1,2,10
-timeplot=1,2,11
-timeplot=1,2,12
-timeplot=1,2,13
-timeplot=1,2,14
-timeplot=1,2,15
+timeplot=1,1,1  
+timeplot=1,1,5
+timeplot=1,1,10
+timeplot=1,1,15
+%timeplot=2,1,1  
+%timeplot=2,1,5
+%timeplot=2,1,10
+%timeplot=2,1,15
+%timeplot=3,1,1  
+%timeplot=3,1,5
+%timeplot=3,1,10
+%timeplot=3,1,15
 
 %Please insert plotmode=subplot if you want to plot the experiments into one subplot
 %and plotmode=jpeg if you want to plot the experiments into seperate jpeg files 
@@ -70,5 +67,5 @@ scaling=1
 
 %in case of plotmode=subplot, Please insert name and path of the pdf 
 %in the format path/filename.pdf 
-saveas=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/adrian_article2_test_14/test_timeplot_1.pdf
+saveas=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1/plots/Ahero_dyn_EIRfull_ITN60_TOLLfull_cov80_disarming_random.pdf
 

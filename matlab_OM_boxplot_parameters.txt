@@ -1,7 +1,7 @@
 %for A_load_scenarios
 
 %Please insert 'path' to the scenarios.csv file
-pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1
+pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1
 
 %Please insert the number of seeds over which the simulations were run
 %in the form nseeds=numberofseeds
@@ -19,13 +19,20 @@ nseeds=20
 %single value.
 %The order of the values given here will be preserved.
 
-
-P=scaledEIR=EIR before LLIN=50=50
-P=scaledEIR=EIR before LLIN=100=100
-P=scaledEIR=EIR before LLIN=200=200
+P=TOOL= =R=R
+%P=TOOL= =T=T
+P=TOOL= =P=P
 
 P=ITN_cover=ITN coverage=0.6=60
 P=ITN_cover=ITN coverage=0.8=80
+
+
+
+%P=scaledEIR=EIR before LLIN=50=50
+P=scaledEIR=EIR before LLIN=100=100
+%P=scaledEIR=EIR before LLIN=200=200
+
+
 
 P=CM=CM=est=base
 
@@ -38,9 +45,9 @@ P=CM=CM=est=base
 %they cannot have more than one value. 
 %The order of the values given here will be preserved.
 
-I=TOOL= =R=R
-I=TOOL= =T=T
-I=TOOL= =P=P
+%I=TOOL= =R=R
+%I=TOOL= =T=T
+%I=TOOL= =P=P
 
 I=TOOL_cover= =0=0%
 I=TOOL_cover= =0.2=20%
@@ -48,9 +55,12 @@ I=TOOL_cover= =0.4=40%
 I=TOOL_cover= =0.6=60%
 I=TOOL_cover= =0.8=80%
 
-%I=TOOLmixITN=mix=min=min
+I=TOOLmixITN=mix=min=min
 I=TOOLmixITN=mix=random=random
-%I=TOOLmixITN=mix=max=max
+I=TOOLmixITN=mix=max=max
+
+
+
 
 I=disarmVSkill_prop=disarmVSkill=0=only killing
 
@@ -77,10 +87,10 @@ base=TOOLmixITN=TOOLmixITN=random=random
 %for B_load_output
 
 %Please insert 'path' to the output files
-path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1/output
+path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1/output
 
 %Please insert 'name' of the experiment
-name=Tanzania1
+name=Kenya1
 
 %for C_extract_Aid_agesum
 
@@ -179,6 +189,6 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1/plots/Kilombero_EIRfull_ITNfull_CMest_TOLLfull_covfull_killing_random
+filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1/plots/Ahero_EIR100_ITNfull_CMest_TOOLfull_covfull_killing_Mixfull2
 
 

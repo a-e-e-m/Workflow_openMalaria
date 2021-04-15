@@ -21,11 +21,11 @@ nseeds=20
 
 
 P=scaledEIR=EIR before LLIN=50=50
-P=scaledEIR=EIR before LLIN=100=100
-P=scaledEIR=EIR before LLIN=200=200
+%P=scaledEIR=EIR before LLIN=100=100
+%P=scaledEIR=EIR before LLIN=200=200
 
 P=ITN_cover=ITN coverage=0.6=60
-P=ITN_cover=ITN coverage=0.8=80
+%P=ITN_cover=ITN coverage=0.8=80
 
 P=CM=CM=est=base
 
@@ -39,8 +39,8 @@ P=CM=CM=est=base
 %The order of the values given here will be preserved.
 
 I=TOOL= =R=R
-I=TOOL= =T=T
-I=TOOL= =P=P
+%I=TOOL= =T=T
+%I=TOOL= =P=P
 
 I=TOOL_cover= =0=0%
 I=TOOL_cover= =0.2=20%
@@ -52,7 +52,7 @@ I=TOOL_cover= =0.8=80%
 I=TOOLmixITN=mix=random=random
 %I=TOOLmixITN=mix=max=max
 
-I=disarmVSkill_prop=disarmVSkill=0=only killing
+%I=disarmVSkill_prop= =0=killing
 
 
 %Please insert the sensitivity parameter with its values and labels 
@@ -62,8 +62,8 @@ I=disarmVSkill_prop=disarmVSkill=0=only killing
 %Currently only one sensitivity parameter is allowed, with two values
 %The order of the values given here will be preserved.
 
-S=disarmVSkill_prop=disarmVSkill=1=only disarming
-S=disarmVSkill_prop=disarmVSkill=0=only killing
+S=disarmVSkill_prop= =1=disarming
+S=disarmVSkill_prop= =0=killing
 
 
 %Please insert "compare=1" if you want to look - within every situation - 
@@ -190,6 +190,6 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/home/adi/scicore/EACoMoPP/adrian_article2/scenarios/Tanzania1/plots/Kilombero_EIRfull_ITNfull_CMest_TOLLfull_covfull_killing_random_x
+filename=/Documents/denzad_serversync/Project_PushPull_effectiveness/testplotold
 
 

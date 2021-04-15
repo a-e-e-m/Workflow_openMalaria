@@ -52,37 +52,42 @@ I=TOOL_cover= =0.8=80%
 I=TOOLmixITN=mix=random=random
 %I=TOOLmixITN=mix=max=max
 
-%I=disarmVSkill_prop= =0=killing
+I=disarmVSkill_prop= =0=killing
 
 
 %Please insert the sensitivity parameter with its values and labels 
 %in the form S=parameter=parameterlabel=value=valuelabel
 %please note that the value must be exactly the same as the name of the 
 %corresponding file in the description folder.
-%Currently only one sensitivity parameter is allowed, with two values
+%A sensitivity parameter is essentially an additional intervention parameter.
+%Currently only one sensitivity parameter is allowed.
 %The order of the values given here will be preserved.
+%If no sensitivity parameter is present or if no sensitivity should be shown
+%please simply repeat here one of the parameters that was fixed to a 
+%single value.
 
-S=disarmVSkill_prop= =1=disarming
+%S=disarmVSkill_prop= =1=disarming
 S=disarmVSkill_prop= =0=killing
 
 
 %Please insert "compare=1" if you want to look - within every situation - 
 %at differences of the measures with respect to those of one specific experiment.
+%Note that this shows -(situation - base), ie eg 'cases averted'.
 %insert "compare=0" else.
-compare=0
+compare=1
 
 %Please insert "proportional=1" if you want to show the measures as 
 %proportion with respect to those of one specific experiment.
-proportion=0
+proportion=1
 
 %If compare=1 or proportional=1, insert here the specific experiment you want to compare to 
 %in the form "base=parameter=parameterlabel=value=valuelabel"
 %use one line per parameter (you need to do this for every intervention 
 %parameter that occours in the output).
-base=TOOL=TOOL=C=control
-base=disarmVSkill_prop=disarmVSkill=0.5=1:1
-base=TOOL_cover=coverage=0=0
-base=TOOLmixITN=TOOLmixITN=random=random
+base=TOOL= =R=R
+base=disarmVSkill_prop= =0=killing
+base=TOOL_cover= =0=0%
+base=TOOLmixITN=mix=random=random
 
 
 %for B_load_output

@@ -101,8 +101,7 @@ for run=1:1:2;
 
                %loop over the scenarios belonging to the uth experiment in order to load the data 
                for i=1:1:Eind_dim
-                   datanr=Eind(i)-1; %Eind is with respect to indices in C starting with 1 while datanr is with respect to the output-nr starting with 0
-                   output_path=strrep(strcat(path_output,'/',name,'_',num2str(datanr),'_out.txt'), '\', '/');
+                   output_path=strrep(strcat(path_output,'/',C{2,1}{Eind(i)},'_out.txt'), '\', '/');
                    fileID = fopen(output_path);
                    BB=cell2mat(textscan(fileID, '%f %f %f %f', 'HeaderLines', startline-1, 'Delimiter', ','));
                    fclose(fileID);

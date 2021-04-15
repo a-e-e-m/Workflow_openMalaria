@@ -48,10 +48,10 @@ if numel(I(:,1))>2;
     end
 end
 
-
-            kstar=0; %prepare counter to check if for this situation (i.e. this n,p-iteration) base experiment has already passed
-            lstar=0;
-
+%prepare counter to check if for this situation (i.e. this n,p-iteration) base experiment has already passed
+kstar=0; 
+lstar=0;
+qstar=0;
 
 %two runs to align the y-axis in the second one
 for run=1:1:2;
@@ -100,8 +100,7 @@ for run=1:1:2;
 
                %loop over the scenarios belonging to the uth experiment in order to load the data 
                for i=1:1:Eind_dim
-                   datanr=Eind(i)-1; %Eind is with respect to indices in C starting with 1 while datanr is with respect to the output-nr starting with 0
-                   output_path=strrep(strcat(path_output,'/',name,'_',num2str(datanr),'_out.txt'), '\', '/');
+                   output_path=strrep(strcat(path_output,'/',C{2,1}{Eind(i)},'_out.txt'), '\', '/');
                    fileID = fopen(output_path);
                    BB=cell2mat(textscan(fileID, '%f %f %f %f', 'HeaderLines', startline-1, 'Delimiter', ','));
                    fclose(fileID);
@@ -200,6 +199,7 @@ for run=1:1:2;
                                    base_contr=1; %to recognise in the first run that base experiment has passed
                                    kstar=k; %to recognise in the second run that base experiment has passed
                                    lstar=l; %to recognise in the second run that base experiment has passed
+                                   qstar=q; %to recognise in the second run that base experiment has passed
                                   continue
                                end
                                clear DBind
@@ -220,13 +220,13 @@ for run=1:1:2;
                             E_stored{n,p,colnr,3}=Eind; %index vector of experiment
 
                         elseif run==2;
-                        if k==kstar && l==lstar; %recognises if base experiment is passing 
-                           base_contr=1;
-                           continue
-                        end
-                        colnr=(k-1)*I2_dim*S_dim+(l-1)*S_dim+q-base_contr;     %gives the column corresponding to k,l,q
-                                                                 %if compare==1 and base experiment has already passed (and hence this l-iteration skipped), then colnr is adjusted 
-                                                                 %if compare==0 then base_contr is anyway always 0
+                            if k==kstar && l==lstar && q==qstar; %recognises if base experiment is passing 
+                               base_contr=1;
+                               continue
+                            end
+                            colnr=(k-1)*I2_dim*S_dim+(l-1)*S_dim+q-base_contr;     %gives the column corresponding to k,l,q
+                                                                     %if compare==1 and base experiment has already passed (and hence this l-iteration skipped), then colnr is adjusted 
+                                                                     %if compare==0 then base_contr is anyway always 0
                         end
 
                         Eind=E_stored{n,p,colnr,3}; %retrieve index vector
@@ -336,20 +336,22 @@ for run=1:1:2;
 
                         %store raw data in R if run=1
                         if run==1
-                        R{n,p,k,l,q,1}=colnr;
-                        R{n,p,k,l,q,2}=str1;
-                        R{n,p,k,l,q,3}=str2;
-                        R{n,p,k,l,q,4}=str3;
-                        R{n,p,k,l,q,5}=A_measure_agesum_sum;
-
-                            %store data for base experiment if there is one
-                            if compare==1 || proportion==1;
-                               R{n,p,kstar,lstar,qstar,5}=zeros(nseeds,1);
-                            end
+                            R{n,p,k,l,q,1}=colnr;
+                            R{n,p,k,l,q,2}=str1;
+                            R{n,p,k,l,q,3}=str2;
+                            R{n,p,k,l,q,4}=str3;
+                            R{n,p,k,l,q,5}=A_measure_agesum_sum;
                         end
                     end
                 end
             end 
+            
+            %store data for base experiment if there is one
+            %such data is 0 by definition
+            if compare==1 || proportion==1;
+               R{n,p,kstar,lstar,qstar,5}=zeros(nseeds,1);
+            end
+            
             plotnr=(n-1)*P2_dim+p; %gives the number of the plot corresponding to n,p
             %note that P2_dim is the length of the rows of the subplot
             

@@ -334,19 +334,20 @@ for run=1:1:2;
                     
                     %store raw data in R if run=1
                     if run==1
-                    R{n,p,k,l,1}=colnr;
-                    R{n,p,k,l,2}=str1;
-                    R{n,p,k,l,3}=str2;
-                    R{n,p,k,l,4}=A_measure_agesum_sum;
-                    
-                        %store data for base experiment if there is one
-                        if compare==1 || proportion==1;
-                           R{n,p,kstar,lstar,4}=zeros(nseeds,1);
-                        end
+                        R{n,p,k,l,1}=colnr;
+                        R{n,p,k,l,2}=str1;
+                        R{n,p,k,l,3}=str2;
+                        R{n,p,k,l,4}=A_measure_agesum_sum;
                     end
                     
                 end
             end 
+            
+            %store data for base experiment if there is one
+            if compare==1 || proportion==1;
+               R{n,p,kstar,lstar,4}=zeros(nseeds,1);
+            end
+            
             plotnr=(n-1)*P2_dim+p; %gives the number of the plot corresponding to n,p
             %note that P2_dim is the length of the rows of the subplot
             

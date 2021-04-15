@@ -146,12 +146,12 @@ proportion=str2double(Para{1, 2}{proportion_found});
 if compare==1 || proportion==1;
     base_found=find(strcmp(Para{1,1},'base'));
     %test whether base experiment is properly defined
-    if numel(base_found)~=I_unique_dim
+    if numel(base_found)~=I_unique_dim + S_unique_dim
         'base experiment not properly defined'
         return 
     end
     
-    base=cell(I_unique_dim,4);
+    base=cell(I_unique_dim + S_unique_dim, 4);
     base(:,1)=Para{1,2}(base_found); %parameters for base experiment
     base(:,2)=Para{1,3}(base_found); %labels of parameters for base experiment
     base(:,3)=Para{1,4}(base_found); %values of parameters for base experiment

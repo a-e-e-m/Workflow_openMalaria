@@ -25,14 +25,14 @@ timeplot=1,1,1
 timeplot=1,1,5
 timeplot=1,1,10
 timeplot=1,1,15
-%timeplot=2,1,1  
-%timeplot=2,1,5
-%timeplot=2,1,10
-%timeplot=2,1,15
-%timeplot=3,1,1  
-%timeplot=3,1,5
-%timeplot=3,1,10
-%timeplot=3,1,15
+timeplot=2,1,1  
+timeplot=2,1,5
+timeplot=2,1,10
+timeplot=2,1,15
+timeplot=3,1,1  
+timeplot=3,1,5
+timeplot=3,1,10
+timeplot=3,1,15
 
 %Please insert plotmode=subplot if you want to plot the experiments into one subplot
 %and plotmode=jpeg if you want to plot the experiments into seperate jpeg files 
@@ -46,12 +46,12 @@ age=0
 
 %If you want to set the scaling of the y-axis manually, insert
 %"yaxmanual=1", else insert "yaxmanual=0".
-yaxmanual=0
+yaxmanual=1
 
 %If yaxmanual=1, insert here the minimal and maximal value of the y-axis
 %in the form "yaxmin=yourvalue" and "yaxmax=yourvalue" on two separate lines.
 yaxmin=0
-yaxmax=0.18
+yaxmax=0.15
 
 %If you want to set the labe of the y-Axis manually, enter the label here 
 %in the form "yaxis=your_label", else enter yaxis=0.
@@ -67,5 +67,5 @@ scaling=1
 
 %in case of plotmode=subplot, Please insert name and path of the pdf 
 %in the format path/filename.pdf 
-saveas=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1/plots/Ahero_dyn_EIRfull_ITN60_TOLLfull_cov80_disarming_random.pdf
+saveas=/home/adi/scicore/EACoMoPP/adrian_article2/scenarios/Tanzania1/plots/Kilombero_dyn_EIRfull_ITN60_TOLLfull_cov80_disarming_random.pdf
 

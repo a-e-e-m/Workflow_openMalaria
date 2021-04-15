@@ -1,7 +1,7 @@
 %for A_load_scenarios
 
 %Please insert 'path' to the scenarios.csv file
-pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1
+pathscen=/home/adi/scicore/EACoMoPP/adrian_article2/scenarios/Tanzania1
 
 %Please insert the number of seeds over which the simulations were run
 %in the form nseeds=numberofseeds
@@ -55,6 +55,17 @@ I=TOOLmixITN=mix=random=random
 I=disarmVSkill_prop=disarmVSkill=0=only killing
 
 
+%Please insert the sensitivity parameter with its values and labels 
+%in the form S=parameter=parameterlabel=value=valuelabel
+%please note that the value must be exactly the same as the name of the 
+%corresponding file in the description folder.
+%Currently only one sensitivity parameter is allowed, with two values
+%The order of the values given here will be preserved.
+
+S=disarmVSkill_prop=disarmVSkill=1=only disarming
+S=disarmVSkill_prop=disarmVSkill=0=only killing
+
+
 %Please insert "compare=1" if you want to look - within every situation - 
 %at differences of the measures with respect to those of one specific experiment.
 %insert "compare=0" else.
@@ -77,7 +88,7 @@ base=TOOLmixITN=TOOLmixITN=random=random
 %for B_load_output
 
 %Please insert 'path' to the output files
-path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1/output
+path_output=/home/adi/scicore/EACoMoPP/adrian_article2/scenarios/Tanzania1/output
 
 %Please insert 'name' of the experiment
 name=Tanzania1
@@ -96,7 +107,7 @@ start=1261
 
 %Please insert at what survey time step you want to end the analysis 
 %Insert 0 if you want to analysis all the timesteps after start until the end
-finito=0
+finito=1262
 %note:
 
 %Please insert the id of the output measure you want to look at
@@ -179,6 +190,6 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania1/plots/Kilombero_EIRfull_ITNfull_CMest_TOLLfull_covfull_killing_random
+filename=/home/adi/scicore/EACoMoPP/adrian_article2/scenarios/Tanzania1/plots/Kilombero_EIRfull_ITNfull_CMest_TOLLfull_covfull_killing_random_x
 
 

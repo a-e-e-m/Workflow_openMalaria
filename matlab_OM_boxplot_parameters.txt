@@ -21,11 +21,11 @@ nseeds=20
 
 
 P=scaledEIR=EIR before LLIN=50=50
-%P=scaledEIR=EIR before LLIN=100=100
-%P=scaledEIR=EIR before LLIN=200=200
+P=scaledEIR=EIR before LLIN=100=100
+P=scaledEIR=EIR before LLIN=200=200
 
 P=ITN_cover=ITN coverage=0.6=60
-%P=ITN_cover=ITN coverage=0.8=80
+P=ITN_cover=ITN coverage=0.8=80
 
 P=CM=CM=est=base
 
@@ -39,8 +39,8 @@ P=CM=CM=est=base
 %The order of the values given here will be preserved.
 
 I=TOOL= =R=R
-%I=TOOL= =T=T
-%I=TOOL= =P=P
+I=TOOL= =T=T
+I=TOOL= =P=P
 
 I=TOOL_cover= =0=0%
 I=TOOL_cover= =0.2=20%
@@ -74,11 +74,11 @@ S=disarmVSkill_prop= =0=killing
 %at differences of the measures with respect to those of one specific experiment.
 %Note that this shows -(situation - base), ie eg 'cases averted'.
 %insert "compare=0" else.
-compare=1
+compare=0
 
 %Please insert "proportional=1" if you want to show the measures as 
 %proportion with respect to those of one specific experiment.
-proportion=1
+proportion=0
 
 %If compare=1 or proportional=1, insert here the specific experiment you want to compare to 
 %in the form "base=parameter=parameterlabel=value=valuelabel"
@@ -112,7 +112,7 @@ start=1261
 
 %Please insert at what survey time step you want to end the analysis 
 %Insert 0 if you want to analysis all the timesteps after start until the end
-finito=1262
+finito=0
 %note:
 
 %Please insert the id of the output measure you want to look at

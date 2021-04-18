@@ -17,12 +17,13 @@ Yax=zeros(P1_dim,P2_dim,2);
 Yaxmax=zeros(P1_dim);
 Yaxmin=zeros(P2_dim);
 
-%preparing a cell array to store the scenario numbers per experiment
-E_stored=cell(P1_dim, P2_dim, I1_dim*I2_dim, 3);
+%preparing a cell array to store the scenario paramter info,
+%the intervention parameter infor and the scenario numbers per experiment
+E_stored=cell(P1_dim, P2_dim, I1_dim*I2_dim*S_dim, 3);
 
 %prepare a cell array to store data behind the boxplot 
 %for every situation (n,p) and every experiment (k, l) the 
-%the following data is stored: colnr, str1, str2, datapoints
+%the following data is stored: colnr, str1, str2, str3, datapoints
 R=cell(P1_dim, P2_dim, I1_dim, I2_dim, S_dim, 5);
 
 
@@ -360,8 +361,50 @@ for run=1:1:2;
             end
             
             % this is the actual plot command
-            boxplot(X, 'labels', Label');
+            %boxplot(X, 'labels', Label');
             
+            k_incr = 1/(I1_dim+1);
+            l_incr = 1;
+            q_incr = k_incr/(S_dim+1);
+            
+            %colors
+            gruen = rgb('teal');
+            blau = rgb('cerulean');
+            orange = rgb('orange');
+            rot = rgb('red');
+            braun = rgb('brown');
+            violet = rgb('purple');
+            colori = {gruen blau orange rot braun violet};
+            
+            markeri = {'o' 'd'};
+
+            %f=figure('Position', [100 100 500 300]);
+
+            xticks(1+k_incr*I1_dim/2 : l_incr: I2_dim+k_incr*I1_dim/2);
+            xticklabels(R(n,p,k,:,3));
+            xlim([1+k_incr*I1_dim/2, I2_dim+k_incr*(I1_dim+1)])
+            hold on
+                                     
+            for k=1:I1_dim %loop over number of values for I1 (TREAT)
+                for l=1:I2_dim %loop over number of values for I2 (cover)
+                    for q=1:S_dim %loop over sensitivity parameter values
+                        x = k*k_incr + l*l_incr + q*q_incr + zeros(numel(R{n,p,k,l,q,5}),1);
+                        y = R{n,p,k,l,q,5};
+                        scatter(x,y, 'filled','o', 'MarkerFaceColor', colori{(k-1)*2 + q}, 'LineWidth', 3, 'MarkerFaceAlpha',3/8)
+                        hold on
+                        clear x;
+                        clear y ;
+                    end
+                end
+            end
+                  
+                
+                
+                
+                
+                
+                
+                
 
 
             %plot parameters

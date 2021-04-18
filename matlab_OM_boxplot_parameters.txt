@@ -38,15 +38,15 @@ P=CM=CM=est=base
 %they cannot have more than one value. 
 %The order of the values given here will be preserved.
 
-I=TOOL= =R=R
-I=TOOL= =T=T
-I=TOOL= =P=P
-
 I=TOOL_cover= =0=0%
 I=TOOL_cover= =0.2=20%
 I=TOOL_cover= =0.4=40%
 I=TOOL_cover= =0.6=60%
 I=TOOL_cover= =0.8=80%
+
+I=TOOL= =R=R
+I=TOOL= =T=T
+I=TOOL= =P=P
 
 %I=TOOLmixITN=mix=min=min
 I=TOOLmixITN=mix=random=random
@@ -195,6 +195,6 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/Kenya1/plots/test1
+filename=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/Kenya1/plots/test3
 
 

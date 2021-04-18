@@ -381,12 +381,12 @@ for run=1:1:2;
             %f=figure('Position', [100 100 500 300]);
 
             xticks(1+k_incr*I1_dim/2 : l_incr: I2_dim+k_incr*I1_dim/2);
-            xticklabels(R(n,p,k,:,3));
+            xticklabels(R(n,p,1,:,1,3));
             xlim([1+k_incr*I1_dim/2, I2_dim+k_incr*(I1_dim+1)])
             hold on
                                      
             for k=1:I1_dim %loop over number of values for I1 (TREAT)
-                for l=1:I2_dim %loop over number of values for I2 (cover)
+                for l=2:I2_dim %loop over number of values for I2 (cover)
                     for q=1:S_dim %loop over sensitivity parameter values
                         x = k*k_incr + l*l_incr + q*q_incr + zeros(numel(R{n,p,k,l,q,5}),1);
                         y = R{n,p,k,l,q,5};
@@ -397,8 +397,10 @@ for run=1:1:2;
                     end
                 end
             end
-                  
-                
+            
+            %plot baseline
+            scatter(x,y, 'filled','o', 'MarkerFaceColor', colori{(k-1)*2 + q}, 'LineWidth', 3, 'MarkerFaceAlpha',3/8)      
+            
                 
                 
                 

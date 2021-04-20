@@ -363,7 +363,7 @@ for run=1:1:2;
             % this is the actual plot command
             %boxplot(X, 'labels', Label');
             
-            k_incr = 1;
+            k_incr = 1.5;
             l_incr = 1/(I2_dim+1);
             q_incr = l_incr/(S_dim+1);
             
@@ -380,15 +380,15 @@ for run=1:1:2;
 
             %f=figure('Position', [100 100 500 300]);
 
-            xticks(1+(l_incr*I2_dim + q_incr*S_dim)/2 : k_incr: I1_dim+(l_incr*(I2_dim-1) + q_incr*(S_dim-1))/2);
+            xticks(1*k_incr+(l_incr*(I2_dim-1) + q_incr*(S_dim-1))/2 : k_incr: I1_dim*k_incr+(l_incr*(I2_dim-1) + q_incr*(S_dim-1))/2);
             xticklabels(R(n,p,:,1,1,2));
-            xlim([1, I1_dim+l_incr*(I2_dim+1)])
+            xlim([1, I1_dim*k_incr+l_incr*(I2_dim+1)])
             hold on
             
             %plot baseline
-            x0 = 1+l_incr*I2_dim/2 + zeros(numel(R{n,p,k,l,q,5}),1);
+            x0 = 1*k_incr+(l_incr*(I2_dim-1) + q_incr*(S_dim-1))/2 + zeros(numel(R{n,p,k,l,q,5}),1);
             y0 = R{n,p,1,1,1,5};
-            scatter(x0,y0, 'filled','o', 'MarkerFaceColor', 'k', 'LineWidth', 3, 'MarkerFaceAlpha',3/8)    
+            scatter(x0,y0, 'filled','o', 'MarkerFaceColor', 'k', 'LineWidth', 3, 'MarkerFaceAlpha',0.25)    
             
             %plot intervention scenarios for R,P
             for k=2:I1_dim %loop over number of values for I1 (cover)
@@ -396,7 +396,7 @@ for run=1:1:2;
                     for q=1:S_dim %loop over sensitivity parameter values
                         x = k*k_incr + (l-1)*l_incr + (q-1)*q_incr + zeros(numel(R{n,p,k,l,q,5}),1);
                         y = R{n,p,k,l,q,5};
-                        scatter(x,y, 'filled','o', 'MarkerFaceColor', colori{(l-1)*2 + q}, 'LineWidth', 3, 'MarkerFaceAlpha',3/8)
+                        scatter(x,y, 'filled','o', 'MarkerFaceColor', colori{(l-1)*2 + q}, 'LineWidth', 3, 'MarkerFaceAlpha',0.25)
                         hold on
                         clear x;
                         clear y ;
@@ -409,36 +409,24 @@ for run=1:1:2;
                 for l=2 %loop over number of values for I2 (TREAT)
                     x = k*k_incr + (l-1)*l_incr + q_incr*(S_dim-1)/2 + zeros(numel(R{n,p,k,l,q,5}),1);
                     y = R{n,p,k,l,2,5};
-                    scatter(x,y, 'filled','o', 'MarkerFaceColor', colori{(l-1)*2 + 2}, 'LineWidth', 3, 'MarkerFaceAlpha',3/8)
+                    scatter(x,y, 'filled','o', 'MarkerFaceColor', colori{(l-1)*2 + 2}, 'LineWidth', 3, 'MarkerFaceAlpha',0.25)
                     hold on
                     clear x;
                     clear y ;
                 end
             end
             
-            %plot means for all l-q-groups             
+            %plot medians for all l-q-groups             
             for l=1:I2_dim %loop over number of values for I2 (TREAT)
                 for q=1:S_dim %loop over sensitivity parameter values
-                    x_lq = [1+l_incr*I2_dim/2, (2:1:I1_dim) + l_incr*(l-1) + q_incr*(q-1)];
-                    y_lq = mean([R{n,p,:,l,q,5}]);
-                    plot(x_lq,y_lq, 'Color', colori{(l-1)*2 + q}, 'LineWidth', 1)
+                    x_lq = [1*k_incr+(l_incr*(I2_dim-1) + q_incr*(S_dim-1))/2, (2*k_incr:k_incr:I1_dim*k_incr) + (l_incr*(I2_dim-1) + q_incr*(S_dim-1))/2];
+                    y_lq = median([R{n,p,:,l,q,5}]);
+                    plot(x_lq,y_lq, 'Color', colori{(l-1)*2 + q}, 'LineWidth', 2)
                     hold on
                     clear x_lq;
                     clear y_lq ;
                 end
             end
-            
-%             %plot means for all l-groups only           
-%             for l=1:I2_dim %loop over number of values for I2 (TREAT)
-%                 x_l = [1+l_incr*I2_dim/2, (2:1:I1_dim) + l_incr*(l-1) + q_incr*(S_dim-1)/2];
-%                 y_l = mean(vertcat([R{n,p,:,l,1,5}], [R{n,p,:,l,2,5}]));
-%                 plot(x_l,y_l, 'Color', colori{(l-1)*2 + S_dim}, 'LineWidth', 1)
-%                 hold on
-%                 clear x_l;
-%                 clear y_l ;
-%             end    
-                
-                
 
 
 

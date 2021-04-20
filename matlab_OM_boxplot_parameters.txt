@@ -74,11 +74,11 @@ S=disarmVSkill_prop= =0=killing
 %at differences of the measures with respect to those of one specific experiment.
 %Note that this shows -(situation - base), ie eg 'cases averted'.
 %insert "compare=0" else.
-compare=0
+compare=1
 
 %Please insert "proportional=1" if you want to show the measures as 
 %proportion with respect to those of one specific experiment.
-proportion=0
+proportion=1
 
 %If compare=1 or proportional=1, insert here the specific experiment you want to compare to 
 %in the form "base=parameter=parameterlabel=value=valuelabel"
@@ -122,18 +122,18 @@ id=14=nUncomp
 
 %Please indicate whether you want to measure per person 
 %type 0 for no and 1 for yes and in this case give the population size
-person=1
+person=0
 population=10000
 
 %Please indicate whether you want to measure per year i.e to average over 
 %the time between start and finito
 %type year=0 for no and year=1 for yes
-year=1
+year=0
 
 %If you want to set the label of the y-Axis manually, enter the label here 
 %in the form "yaxis=your_label", else enter yaxis=0.
 %yaxis=0
-yaxis=cases per person per year
+yaxis=proportion of cases averted
 
 %Please insert alingrow=1 if you want to aling the y-axis in each row 
 %else, insert alingrow=0
@@ -195,6 +195,6 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/Kenya1/plots/test4
+filename=/home/adi/Documents/denzad_serversync/Project_PushPull_effectiveness/adrian_article2/scenarios/Kenya1/plots/test5_averted_median_dots_new2
 
 

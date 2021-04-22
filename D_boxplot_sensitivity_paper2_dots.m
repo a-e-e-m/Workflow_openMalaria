@@ -368,12 +368,19 @@ for run=1:1:2;
             q_incr = l_incr/(S_dim+1);
             
             %colors
-            gruen = rgb('teal');
-            blau = rgb('cerulean');
-            orange = rgb('orange');
-            rot = rgb('red');
-            braun = rgb('brown');
-            violet = rgb('purple');
+%             gruen = rgb('teal');
+%             blau = rgb('cerulean');
+%             orange = rgb('orange');
+%             rot = rgb('red');
+%             braun = rgb('brown');
+%             violet = rgb('purple');
+            
+            gruen = [0.0078    0.5765    0.5255];
+            blau = [0.0157    0.5216    0.8196];
+            orange = [0.9765    0.4510    0.0235];
+            rot = [0.8980         0         0];
+            braun = [0.3961    0.2157         0];
+            violet = [0.4941    0.1176    0.6118];
             colori = {gruen blau orange rot braun violet};
             
             markeri = {'o' 'd'};

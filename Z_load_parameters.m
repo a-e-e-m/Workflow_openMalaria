@@ -97,6 +97,41 @@ for i=1:1:I_unique_dim
    clear Para_1_5_I
 end
 
+
+%Find name, values and labels for the sensitivity parameter.
+S_found=find(strcmp(Para{1,1},'S')); %finds lines starting with "I"
+S_unique=unique(Para{1,2}(S_found), 'stable'); %lists all different intervention parameters
+S_unique_dim=numel(S_unique); %number of different intervention parameters
+S=cell(S_unique_dim,6); %prepare cell to store all info for scenario parameters
+%"S{:,5}" is prepared for storing a matrix with the index vectors as rows
+%"S{:,6}" is prepared for storing the number of different values of the
+%parameters occuring in the scenarios 
+
+for i=1:1:S_unique_dim
+   S{i,1}=S_unique{i}; %ith intervention parameter
+   
+   %where info for ith sensitivity parameter are - within the lines beginning with S
+   Para_1_2_S=Para{1,2}(S_found);
+   S_i_found=find(strcmp(Para_1_2_S, S{i,1})); 
+   clear Para_1_2_S
+   
+   %label of ith intervention parameter
+   Para_1_3_S=Para{1,3}(S_found);
+   S{i,2}=Para_1_3_S{S_i_found(1)};
+   clear Para_1_3_S
+   
+   %values of ith intervention parameter
+   Para_1_4_S=Para{1,4}(S_found);
+   S{i,3}=Para_1_4_S(S_i_found);
+   clear Para_1_4_S
+   
+   %labels of values of ith intervention parameter
+   Para_1_5_S=Para{1,5}(S_found);
+   S{i,4}=Para_1_5_S(S_i_found);
+   clear Para_1_5_S
+end
+
+
 %Find 'compare' that tells whether to compare measures to a reference
 %Experiment
 compare_found=find(strcmp(Para{1,1},'compare'),1);
@@ -111,12 +146,12 @@ proportion=str2double(Para{1, 2}{proportion_found});
 if compare==1 || proportion==1;
     base_found=find(strcmp(Para{1,1},'base'));
     %test whether base experiment is properly defined
-    if numel(base_found)~=I_unique_dim
+    if numel(base_found)~=I_unique_dim + S_unique_dim
         'base experiment not properly defined'
         return 
     end
     
-    base=cell(I_unique_dim,4);
+    base=cell(I_unique_dim + S_unique_dim, 4);
     base(:,1)=Para{1,2}(base_found); %parameters for base experiment
     base(:,2)=Para{1,3}(base_found); %labels of parameters for base experiment
     base(:,3)=Para{1,4}(base_found); %values of parameters for base experiment

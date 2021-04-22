@@ -59,6 +59,26 @@ for i=1:1:numel(I(:,1));
     I{i,6}=numel(I_i_inC_unique); %number of different values of parameter I{i,1} occuring in the scenarios 
 end
 
+
+%loop over the number of sensitivity parameters 
+for i=1:1:numel(S(:,1));
+    S_i_columninC_found=find(strcmp(strrep([C{1,:}],'"',''), S{i,1})); %gives index of the column of C corresponding to parameter S{i,1}
+    
+    S_i_dim=numel(S{i,3});%number of different values for S_unique_i
+    S{i,5}=zeros(S_i_dim, s); %matrix to store index vectors for the values of S_unique_i as rows
+    
+    for j=1:1:S_i_dim;
+    S{i,5}(j,:)=strcmp(strrep(C{2,S_i_columninC_found},'"',''),S{i,3}(j)); %logical index vector
+    %vector of length s having an entry "1" at all places with an index
+    %corresponding to an index (in C) of a scenario with value S{i,3}(j)
+    %for parameter S{i,1}
+    end
+    
+    S_i_inC_unique=unique(C{2,S_i_columninC_found}, 'stable'); %different values of parameter S{i,1} occuring in the scenarios 
+    S{i,6}=numel(S_i_inC_unique); %number of different values of parameter S{i,1} occuring in the scenarios 
+end
+
+
 %if compare==1 find index vector for base experiment
 if compare==1
     Bind=ones(1,s); %prepare index vector of base experiment

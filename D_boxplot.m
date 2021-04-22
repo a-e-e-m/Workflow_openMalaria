@@ -101,8 +101,7 @@ for run=1:1:2;
 
                %loop over the scenarios belonging to the uth experiment in order to load the data 
                for i=1:1:Eind_dim
-                   datanr=Eind(i)-1; %Eind is with respect to indices in C starting with 1 while datanr is with respect to the output-nr starting with 0
-                   output_path=strrep(strcat(path_output,'/',name,'_',num2str(datanr),'_out.txt'), '\', '/');
+                   output_path=strrep(strcat(path_output,'/',C{2,1}{Eind(i)},'_out.txt'), '\', '/');
                    fileID = fopen(output_path);
                    BB=cell2mat(textscan(fileID, '%f %f %f %f', 'HeaderLines', startline-1, 'Delimiter', ','));
                    fclose(fileID);
@@ -335,19 +334,20 @@ for run=1:1:2;
                     
                     %store raw data in R if run=1
                     if run==1
-                    R{n,p,k,l,1}=colnr;
-                    R{n,p,k,l,2}=str1;
-                    R{n,p,k,l,3}=str2;
-                    R{n,p,k,l,4}=A_measure_agesum_sum;
-                    
-                        %store data for base experiment if there is one
-                        if compare==1 || proportion==1;
-                           R{n,p,kstar,lstar,4}=zeros(nseeds,1);
-                        end
+                        R{n,p,k,l,1}=colnr;
+                        R{n,p,k,l,2}=str1;
+                        R{n,p,k,l,3}=str2;
+                        R{n,p,k,l,4}=A_measure_agesum_sum;
                     end
                     
                 end
             end 
+            
+            %store data for base experiment if there is one
+            if compare==1 || proportion==1;
+               R{n,p,kstar,lstar,4}=zeros(nseeds,1);
+            end
+            
             plotnr=(n-1)*P2_dim+p; %gives the number of the plot corresponding to n,p
             %note that P2_dim is the length of the rows of the subplot
             

@@ -368,15 +368,36 @@ for run=1:1:2;
             q_incr = l_incr/(S_dim+1);
             
             %colors
-            gruen = rgb('teal');
-            blau = rgb('cerulean');
-            orange = rgb('orange');
-            rot = rgb('red');
-            braun = rgb('brown');
-            violet = rgb('purple');
-            colori = {gruen blau orange rot braun violet};
+%             gruen = rgb('teal');
+%             blau = rgb('cerulean');
+%             orange = rgb('orange');
+%             rot = rgb('red');
+%             braun = rgb('brown');
+%             violet = rgb('purple');
+            
+%             gruen = [0.0078    0.5765    0.5255];
+%             blau = [0.0157    0.5216    0.8196];
+%             orange = [0.9765    0.4510    0.0235];
+%             rot = [0.8980         0         0];
+%             braun = [0.3961    0.2157         0];
+%             violet = [0.4941    0.1176    0.6118];
+%             colori = {gruen blau orange rot braun violet};
+
+%             color1 = [0.6          0.6          0.6];
+%             color2 = [0.9019608    0.6235294    0];
+%             color3 = [0.3372549    0.7058824    0.9137255];
+%             %color4 = [0            0.6196078    0.4509804];
+%             color4 = [0.8000000      0.4745098    0.6549020];
+%             colori = {color1, color2, color3, color4};
+            
+            color1 = [0.6          0.6          0.6];
+            color2 = [0.3372549    0.7058824    0.9137255];
+            color3 = [0.8352941    0.3686275    0];
+            color4 = [0.8000000      0.4745098    0.6549020];
+            colori = {color1, color2, color3, color4};
             
             markeri = {'o' 'd'};
+            linei = {'-', '--'};
 
             %f=figure('Position', [100 100 500 300]);
 
@@ -385,52 +406,32 @@ for run=1:1:2;
             xlim([1, I1_dim+l_incr*(I2_dim+1)])
             hold on
             
-%             %plot baseline
-%             x0 = 1+l_incr*I2_dim/2 + zeros(numel(R{n,p,k,l,q,5}),1);
-%             y0 = R{n,p,1,1,1,5};
-%             scatter(x0,y0, 'filled','o', 'MarkerEdgeColor', 'k', 'LineWidth', 2, 'MarkerEdgeAlpha',.8)    
             
             %plot intervention scenarios for R,P
-            %for k=2:I1_dim %loop over number of values for I1 (cover)
                 for l=[1,I2_dim] %loop over number of values for I2 (TREAT)
                     for q=1:S_dim %loop over sensitivity parameter values
-%                         x = k*k_incr + (l-1)*l_incr + (q-1)*q_incr + zeros(numel(R{n,p,k,l,q,5}),1);
-%                         y = R{n,p,k,l,q,5};
-%                         scatter(x,y,'o', 'MarkerEdgeColor', colori{(l-1)*2 + q}, 'LineWidth', 2, 'MarkerEdgeAlpha',.8)
-%                         hold on
-%                         clear x;
-%                         clear y ;
-                    
                         x = (1:1:I1_dim);
-                        y1 = quantile([R{n,p,:,l,q,5}],0.1); % carefull : min max hardcoded!!!
-                        y2 = quantile([R{n,p,:,l,q,5}], 0.9); % carefull : min max hardcoded!!!
-                        patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l-1)*2 + q}, 'FaceAlpha',.1, 'EdgeAlpha',.1)
+                        y1 = quantile([R{n,p,:,l,q,5}],0.25); % carefull : min max hardcoded!!!
+                        y2 = quantile([R{n,p,:,l,q,5}], 0.75); % carefull : min max hardcoded!!!
+                        patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l+1)}, 'LineStyle', linei{q}, 'EdgeColor', colori{(l+1)}, 'FaceAlpha',.4, 'EdgeAlpha',.6)
                     end
                 end
             %end
             
             %plot intervention scenarios for T
-             %for k=2:I1_dim %loop over number of values for I1 (cover)
                 for l=2 %loop over number of values for I2 (TREAT)
-%                     x = k*k_incr + (l-1)*l_incr + q_incr*(S_dim-1)/2 + zeros(numel(R{n,p,k,l,q,5}),1);
-%                     y = R{n,p,k,l,2,5};
-%                     scatter(x,y,'o','MarkerEdgeColor', colori{(l-1)*2 + 2}, 'LineWidth', 2, 'MarkerEdgeAlpha',.8)
-%                     hold on
-%                     clear x;
-%                     clear y ;
-                end
                     x = (1:1:I1_dim);
-                    y1 = quantile([R{n,p,:,l,1,5}],0.1); % carefull : min max hardcoded!!!
-                    y2 = quantile([R{n,p,:,l,1,5}],0.9); % carefull : min max hardcoded!!!
-                    patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l-1)*2 + S_dim}, 'FaceAlpha',.1, 'EdgeAlpha',.1)
-            %end
+                    y1 = quantile([R{n,p,:,l,1,5}],0.25); % carefull : min max hardcoded!!!
+                    y2 = quantile([R{n,p,:,l,1,5}],0.75); % carefull : min max hardcoded!!!
+                    patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l+1)}, 'EdgeColor', colori{(l+1)}, 'FaceAlpha',.4, 'EdgeAlpha',.6)
+                end
             
             %plot medians for all l-q-groups             
             for l=1:I2_dim %loop over number of values for I2 (TREAT)
                 for q=1:S_dim %loop over sensitivity parameter values
                     x_lq = (1:1:I1_dim);
                     y_lq = median([R{n,p,:,l,q,5}]);
-                    plot(x_lq,y_lq, 'Color', colori{(l-1)*2 + q}, 'LineWidth', 2)
+                    plot(x_lq,y_lq, 'Color', colori{(l+1)}, 'LineStyle', linei{q}, 'LineWidth', 2)
                     hold on
                     clear x_lq;
                     clear y_lq ;

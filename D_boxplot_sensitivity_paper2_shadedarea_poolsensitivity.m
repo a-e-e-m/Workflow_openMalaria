@@ -368,13 +368,33 @@ for run=1:1:2;
             q_incr = l_incr/(S_dim+1);
             
             %colors
-            gruen = rgb('teal');
-            blau = rgb('cerulean');
-            orange = rgb('orange');
-            rot = rgb('red');
-            braun = rgb('brown');
-            violet = rgb('purple');
-            colori = {gruen blau orange rot braun violet};
+%             gruen = rgb('teal');
+%             blau = rgb('cerulean');
+%             orange = rgb('orange');
+%             rot = rgb('red');
+%             braun = rgb('brown');
+%             violet = rgb('purple');
+            
+%             gruen = [0.0078    0.5765    0.5255];
+%             blau = [0.0157    0.5216    0.8196];
+%             orange = [0.9765    0.4510    0.0235];
+%             rot = [0.8980         0         0];
+%             braun = [0.3961    0.2157         0];
+%             violet = [0.4941    0.1176    0.6118];
+%             colori = {gruen blau orange rot braun violet};
+
+%             color1 = [0.6          0.6          0.6];
+%             color2 = [0.9019608    0.6235294    0];
+%             color3 = [0.3372549    0.7058824    0.9137255];
+%             %color4 = [0            0.6196078    0.4509804];
+%             color4 = [0.8000000      0.4745098    0.6549020];
+%             colori = {color1, color2, color3, color4};
+            
+            color1 = [0.6          0.6          0.6];
+            color2 = [0.3372549    0.7058824    0.9137255];
+            color3 = [0.8352941    0.3686275    0];
+            color4 = [0.8000000      0.4745098    0.6549020];
+            colori = {color1, color2, color3, color4};
             
             markeri = {'o' 'd'};
             linei = {'-', '--'};
@@ -388,9 +408,9 @@ for run=1:1:2;
             %plot intervention scenarios
                 for l=1:I2_dim %loop over number of values for I2 (TREAT)
                     x = (1:1:I1_dim);
-                    y1 = quantile([R{n,p,:,l,2,5}],0.1); % carefull : min max hardcoded!!!
-                    y2 = quantile([R{n,p,:,l,1,5}], 0.9); % carefull : min max hardcoded!!!
-                    patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l-1)*2 + q}, 'FaceAlpha',.2, 'EdgeAlpha',.2)
+                    y1 = quantile([R{n,p,:,l,2,5}],0.25); % carefull : min max hardcoded!!!
+                    y2 = quantile([R{n,p,:,l,1,5}], 0.75); % carefull : min max hardcoded!!!
+                    patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l+1)}, 'EdgeColor', colori{(l+1)}, 'FaceAlpha',.4, 'EdgeAlpha',.6)
                 end
 
             
@@ -399,7 +419,7 @@ for run=1:1:2;
                 for q=1:S_dim %loop over sensitivity parameter values
                     x_lq = (1:1:I1_dim);
                     y_lq = median([R{n,p,:,l,q,5}]);
-                    plot(x_lq,y_lq, 'Color', colori{(l-1)*2 + 2},'LineStyle', linei{q}, 'LineWidth', 2)
+                    plot(x_lq,y_lq, 'Color', colori{(l+1)},'LineStyle', linei{q}, 'LineWidth', 2)
                     hold on
                     clear x_lq;
                     clear y_lq ;

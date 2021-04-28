@@ -393,9 +393,11 @@ for run=1:1:2;
             hold on
             
             %plot baseline
-            x0 = 1*k_incr+(l_incr*(I2_dim-1) + q_incr*(S_dim-1))/2 + zeros(numel(R{n,p,k,l,q,5}),1);
-            y0 = R{n,p,1,1,1,5};
-            scatter(x0,y0, 'filled','o', 'MarkerFaceColor', 'k', 'LineWidth', 3, 'MarkerFaceAlpha',0.25)    
+            x0 = 1*k_incr+(l_incr*(I2_dim-1) + q_incr*(S_dim-1))/2 + zeros(numel(R{n,p,k,l,q,5}),1) * [1 1];
+            y01 = quantile(R{n,p,1,1,1,5}, [0.1 0.9]);
+            y02 = quantile(R{n,p,1,1,1,5}, [0.25 0.75]);
+            plot(x0,y01, 'Color', 'k', 'LineWidth', 1)
+            plot(x0,y02, 'Color', 'k', 'LineWidth', 2)
             
             %plot intervention scenarios for R,P
             for k=2:I1_dim %loop over number of values for I1 (cover)
@@ -405,8 +407,8 @@ for run=1:1:2;
                         y1 = quantile(R{n,p,k,l,q,5}, [0.1 0.9]);
                         y2 = quantile(R{n,p,k,l,q,5}, [0.25 0.75]);
                         %scatter(x,y, 'filled','o', 'MarkerFaceColor', colori{(l-1)*2 + q}, 'LineWidth', 3, 'MarkerFaceAlpha',0.25)
-                        plot(x,y1, 'Color', colori{(l-1)*2 + q}, 'LineWidth', 0.5, 'alpha',0.5)
-                        plot(x,y2, 'Color', colori{(l-1)*2 + q}, 'LineWidth', 1, 'alpha',0.5)
+                        plot(x,y1, 'Color', colori{(l-1)*2 + q}, 'LineWidth', 1)
+                        plot(x,y2, 'Color', colori{(l-1)*2 + q}, 'LineWidth', 2)
                         hold on
                         clear x;
                         clear y ;
@@ -420,8 +422,8 @@ for run=1:1:2;
                     x = k*k_incr + (l-1)*l_incr + q_incr*(S_dim-1)/2 + zeros(numel(R{n,p,k,l,q,5}),1) * [1 1];
                     y1 = quantile(R{n,p,k,l,2,5}, [0.1 0.9]);
                     y2 = quantile(R{n,p,k,l,2,5}, [0.25 0.75]);
-                    plot(x,y1, 'Color', colori{(l-1)*2 + 2}, 'LineWidth', 0.5, 'alpha',0.5)
-                    plot(x,y2, 'Color', colori{(l-1)*2 + 2}, 'LineWidth', 1, 'alpha',0.5)
+                    plot(x,y1, 'Color', colori{(l-1)*2 + 2}, 'LineWidth', 1)
+                    plot(x,y2, 'Color', colori{(l-1)*2 + 2}, 'LineWidth', 2)
                     hold on
                     clear x;
                     clear y ;

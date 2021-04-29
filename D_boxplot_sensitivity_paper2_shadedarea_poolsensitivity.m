@@ -115,8 +115,16 @@ for run=1:1:2;
                measure=B(1,:,3)==id;
                measure_found=find(measure);
 
-               %extracts the lines of A corresponding to measure id
+               %extracts the lines of B corresponding to measure id
                B_measure=B(:,measure_found,:);
+               
+               %divide by measure 'dividebeid' if specified
+                if strcmp(dividebyid, "NONE")==0
+                    %finds the lines corresponding to the measure given by id
+                    dividebymeasure=A(1,:,3)==str2double(dividebyid);
+                    dividebymeasure_found=find(dividebymeasure);
+                    B_measure=B_measure ./ B(:,dividebymeasure_found,:);
+                end
                
                     %searches for the age group "age" if specified and else sums up over 
                     %all age groups available (may be still only one) 
@@ -265,6 +273,14 @@ for run=1:1:2;
                         %extracts the lines of A corresponding to measure id
                         A_measure=A(:,measure_found,:);
 
+                        %divide by measure 'dividebeid' if specified
+                        if strcmp(dividebyid, "NONE")==0
+                            %finds the lines corresponding to the measure given by id
+                            dividebymeasure=A(1,:,3)==str2double(dividebyid);
+                            dividebymeasure_found=find(dividebymeasure);
+                            A_dividebymeasure=A(:,dividebymeasure_found,:);
+                            A_measure(:,:,4)= A_measure(:,:,4) ./ (A_dividebymeasure(:,:,4) + 0.1);
+                        end
 
                         %searches for the age group "age" if specified and else sums up over 
                         %all age groups available (may be still only one) 
@@ -419,14 +435,15 @@ for run=1:1:2;
                 for q=1:S_dim %loop over sensitivity parameter values
                     x_lq = (1:1:I1_dim);
                     y_lq = median([R{n,p,:,l,q,5}]);
-                    plot(x_lq,y_lq, 'Color', colori{(l+1)},'LineStyle', linei{q}, 'LineWidth', 2)
+                    plot_lines = plot(x_lq,y_lq, 'Color', colori{(l+1)},'LineStyle', linei{q}, 'LineWidth', 2);
+                    plot_lines.Color(4) = 0.8;
                     hold on
                     clear x_lq;
                     clear y_lq ;
                 end
             end
             
-
+            xlim([1, I1_dim])
 
 
             %plot parameters

@@ -1,7 +1,7 @@
 %for A_load_scenarios
 
 %Please insert 'path' to the scenarios.csv file
-pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1
+pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania5
 
 %Please insert the number of seeds over which the simulations were run
 %in the form nseeds=numberofseeds
@@ -19,20 +19,12 @@ nseeds=20
 %single value.
 %The order of the values given here will be preserved.
 
-P=TOOL= =R=R
-%P=TOOL= =T=T
-P=TOOL= =P=P
+%P=scaledEIR=EIR=50=low
+P=scaledEIR=EIR=100=mid-range
+P=scaledEIR=EIR=200=high
 
-P=ITN_cover=ITN coverage=0.6=60
-P=ITN_cover=ITN coverage=0.8=80
-
-
-
-%P=scaledEIR=EIR before LLIN=50=50
-P=scaledEIR=EIR before LLIN=100=100
-%P=scaledEIR=EIR before LLIN=200=200
-
-
+P=ITN_cover=ITN coverage=0.6=60%
+P=ITN_cover=ITN coverage=0.8=80%
 
 P=CM=CM=est=base
 
@@ -60,7 +52,7 @@ I=TOOLmixITN=mix=random=random
 %I=TOOLmixITN=mix=max=max
 
 
-%I=disarmVSkill_prop= =0=killing
+%I=disarmVSkill_prop= =1=disarm
 
 
 %Please insert the sensitivity parameter with its values and labels 
@@ -82,11 +74,11 @@ S=disarmVSkill_prop= =0=killing
 %at differences of the measures with respect to those of one specific experiment.
 %Note that this shows -(situation - base), ie eg 'cases averted'.
 %insert "compare=0" else.
-compare=1
+compare=0
 
 %Please insert "proportional=1" if you want to show the measures as 
 %proportion with respect to those of one specific experiment.
-proportion=1
+proportion=0
 
 %If compare=1 or proportional=1, insert here the specific experiment you want to compare to 
 %in the form "base=parameter=parameterlabel=value=valuelabel"
@@ -101,10 +93,10 @@ base=TOOLmixITN=mix=random=random
 %for B_load_output
 
 %Please insert 'path' to the output files
-path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1/output
+path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania5/output
 
 %Please insert 'name' of the experiment
-name=Kenya1
+name=Tanzania5
 
 %for C_extract_Aid_agesum
 
@@ -128,20 +120,28 @@ finito=0
 %the name will be the label of the y-axis together with the specs below
 id=14=nUncomp
 
+%Please insert the id of the output measure by which you want to devide the measure
+%specified as id in each time step
+%in the form id=number=name
+%Note that the dividebyid must have the same second column OpenMalaria use as id.
+%Note that if you chose number of hosts here then you should choose person=0 below.
+%if you dont want to divide by a measure specify dividebyid=NONE=NONE
+dividebyid=NONE=NONE
+
 %Please indicate whether you want to measure per person 
 %type 0 for no and 1 for yes and in this case give the population size
-person=0
+person=1
 population=10000
 
 %Please indicate whether you want to measure per year i.e to average over 
 %the time between start and finito
 %type year=0 for no and year=1 for yes
-year=0
+year=1
 
 %If you want to set the label of the y-Axis manually, enter the label here 
 %in the form "yaxis=your_label", else enter yaxis=0.
 %yaxis=0
-yaxis=proportion of cases averted
+yaxis=cases ppa
 
 %Please insert alingrow=1 if you want to aling the y-axis in each row 
 %else, insert alingrow=0
@@ -190,11 +190,11 @@ titlefs=10
 
 %Please insert the angle about which the labels in the plots shall be rotated 
 %in the form labelrotation=yourangle where yourangle is measured in degrees 
-labelrotation=45
+labelrotation=0
 
 %please insert the format you want to save the figure in, in the form
 %fileformat=yourformat
-fileformat=pdf
+fileformat=png
 
 %if fileformat=pdf
 %please insert the paper orientation you want to save the figure in, in the form
@@ -203,6 +203,5 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya1/plots/Ahero_EIR100_ITNfull_CMest_TOOLfull_covfull_killing_Mixfull2
-
+filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania5/plots/Tanzania5_casesPPA_CMest_MIXrandom_comb50CI
 

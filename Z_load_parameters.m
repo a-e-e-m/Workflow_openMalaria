@@ -204,6 +204,11 @@ id_found=find(strcmp(Para{1,1},'id'),1);
 id=str2double(Para{1, 2}{id_found});
 id_name=Para{1, 3}{id_found};
 
+%Find 'dividebyid', the measure matlab shall devide eht id measure with
+dividebyid_found=find(strcmp(Para{1,1},'dividebyid'),1);
+dividebyid=Para{1, 2}{dividebyid_found};
+dividebyid_name=Para{1, 3}{dividebyid_found};
+
 %Find 'person', a value of either 0 or 1 that indicates whether matlab
 %shall measure per person,
 %and find 'population', the population size of the simulation.

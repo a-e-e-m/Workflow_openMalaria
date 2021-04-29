@@ -413,7 +413,7 @@ for run=1:1:2;
                         x = (1:1:I1_dim);
                         y1 = quantile([R{n,p,:,l,q,5}],0.25); % carefull : min max hardcoded!!!
                         y2 = quantile([R{n,p,:,l,q,5}], 0.75); % carefull : min max hardcoded!!!
-                        patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l+1)}, 'LineStyle', linei{q}, 'EdgeColor', colori{(l+1)}, 'FaceAlpha',.4, 'EdgeAlpha',.6)
+                        patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l+1)}, 'LineStyle', linei{q}, 'EdgeColor', colori{(l+1)}, 'FaceAlpha',.3, 'EdgeAlpha',.5)
                     end
                 end
             %end
@@ -423,7 +423,7 @@ for run=1:1:2;
                     x = (1:1:I1_dim);
                     y1 = quantile([R{n,p,:,l,1,5}],0.25); % carefull : min max hardcoded!!!
                     y2 = quantile([R{n,p,:,l,1,5}],0.75); % carefull : min max hardcoded!!!
-                    patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l+1)}, 'EdgeColor', colori{(l+1)}, 'FaceAlpha',.4, 'EdgeAlpha',.6)
+                    patch([x fliplr(x)], [y1 fliplr(y2)], colori{(l+1)}, 'EdgeColor', colori{(l+1)}, 'FaceAlpha',.3, 'EdgeAlpha',.5)
                 end
             
             %plot medians for all l-q-groups             
@@ -431,13 +431,15 @@ for run=1:1:2;
                 for q=1:S_dim %loop over sensitivity parameter values
                     x_lq = (1:1:I1_dim);
                     y_lq = median([R{n,p,:,l,q,5}]);
-                    plot(x_lq,y_lq, 'Color', colori{(l+1)}, 'LineStyle', linei{q}, 'LineWidth', 2)
+                    plot_lines = plot(x_lq,y_lq, 'Color', colori{(l+1)}, 'LineStyle', linei{q}, 'LineWidth', 2);
+                    plot_lines.Color(4) = 0.8;
                     hold on
                     clear x_lq;
                     clear y_lq ;
                 end
             end
             
+            xlim([1, I1_dim])
 
                 
                 

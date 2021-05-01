@@ -292,7 +292,7 @@ for run=1:1:2;
                             dividebymeasure=A(1,:,3)==str2double(dividebyid);
                             dividebymeasure_found=find(dividebymeasure);
                             A_dividebymeasure=A(:,dividebymeasure_found,:);
-                            A_measure(:,:,4)= A_measure(:,:,4) ./ (A_dividebymeasure(:,:,4) + 0.1);
+                            A_measure(:,:,4)= A_measure(:,:,4) ./ (A_dividebymeasure(:,:,4));
                         end
 
                         %searches for the age group "age" if specified and else sums up over 

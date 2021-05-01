@@ -1,7 +1,7 @@
 %for A_load_scenarios
 
 %Please insert 'path' to the scenarios.csv file
-pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania5
+pathscen=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya5
 
 %Please insert the number of seeds over which the simulations were run
 %in the form nseeds=numberofseeds
@@ -21,10 +21,10 @@ nseeds=20
 
 %P=scaledEIR=EIR=50=low
 P=scaledEIR=EIR=100=mid-range
-P=scaledEIR=EIR=200=high
+%P=scaledEIR=EIR=200=high
 
 P=ITN_cover=ITN coverage=0.6=60%
-P=ITN_cover=ITN coverage=0.8=80%
+%P=ITN_cover=ITN coverage=0.8=80%
 
 P=CM=CM=est=base
 
@@ -44,7 +44,7 @@ I=TOOL_cover= =0.6=60%
 I=TOOL_cover= =0.8=80%
 
 I=TOOL= =R=R
-I=TOOL= =T=T
+%I=TOOL= =T=T
 I=TOOL= =P=P
 
 %I=TOOLmixITN=mix=min=min
@@ -93,10 +93,10 @@ base=TOOLmixITN=mix=random=random
 %for B_load_output
 
 %Please insert 'path' to the output files
-path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania5/output
+path_output=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya5/output
 
 %Please insert 'name' of the experiment
-name=Tanzania5
+name=Kenya5
 
 %for C_extract_Aid_agesum
 
@@ -104,7 +104,7 @@ name=Tanzania5
 %in the form age=number
 %insert Age=0 if you want to sum over all age groups considered by the 
 %given measure (id)
-age=0
+age=2001
 
 %Please insert at what survey time step you want to start the analysis 
 start=1261
@@ -126,11 +126,11 @@ id=14=nUncomp
 %Note that the dividebyid must have the same second column OpenMalaria use as id.
 %Note that if you chose number of hosts here then you should choose person=0 below.
 %if you dont want to divide by a measure specify dividebyid=NONE=NONE
-dividebyid=NONE=NONE
+dividebyid=0=nHost
 
 %Please indicate whether you want to measure per person 
 %type 0 for no and 1 for yes and in this case give the population size
-person=1
+person=0
 population=10000
 
 %Please indicate whether you want to measure per year i.e to average over 
@@ -149,12 +149,12 @@ alignrow=1
 
 %If you want to set the scaling of the y-axis manually, insert
 %"yaxmanual=1", else insert "yaxmanual=0".
-yaxmanual=0
+yaxmanual=1
 
 %If yaxmanual=1, insert here the minimal and maximal value of the y-axis
 %in the form "yaxmin=yourvalue" and "yaxmax=yourvalue" on two separate lines.
-yaxmin=0.3
-yaxmax=1.4
+yaxmin=0.1
+yaxmax=2.2
 
 %If you want to scale the values manually, insert here the scaling factor 
 %in the form "scaling=your_value", else enter "scaling=1".
@@ -203,5 +203,5 @@ paperorientation=landscape
 
 %Please insert name and relative path of the file to save in the form  
 %filename=relativepath/to/yourfilenamewithoutextension
-filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Tanzania5/plots/Tanzania5_casesPPA_CMest_MIXrandom_comb50CI
+filename=/scicore/home/chitnis/denadr00/EACoMoPP/adrian_article2/scenarios/Kenya5/plots/Kenya5_casesPPA_CMest_MIXrandom_EIRmid_ITN60_comb50CI_COHORTboth_yalign_NOtrap_2
 

@@ -404,7 +404,7 @@ for run=1:1:2;
             colori = {color1, color2, color3, color4};
             
             markeri = {'o' 'd'};
-            linei = {'-', '--', ':'};
+            linei = {':', '-', '-.'};
 
             %f=figure('Position', [100 100 500 300]);
 

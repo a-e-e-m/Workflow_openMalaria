@@ -564,3 +564,10 @@ else
 print(hh, printto, filenamewithextension);
 end
 
+% Save a .fig next to the raster/vector file
+figfile = regexprep(filenamewithextension, '\.[^.]+$', '.fig');  % swap extension to .fig
+try
+    savefig(hh, figfile, 'compact');   % 'compact' if your MATLAB supports it
+catch
+    savefig(hh, figfile);
+end

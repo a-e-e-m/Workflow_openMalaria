@@ -2,10 +2,7 @@
 %matlab_OM_boxplot_parameters.txt which has to be in the same folder as the
 %.m-files
 
-clear;
-
 %load matlab_OM_boxplot_parameters.txt
-filepath='./matlab_OM_boxplot_parameters.txt';
 fileID = fopen(filepath);
 Para = textscan(fileID, '%s %s %s %s %s', 'Delimiter', '=');
 fclose(fileID);
